@@ -54,24 +54,14 @@ export const info = {
             emoji: '☕',
             text: 'Transformación digital',
             link: ""
-        },
+        }
         /*{
             emoji: "📞",
             text: "",
             link: "tel:+52"
         },*/
-        {
-            emoji: "📧",
-            text: "gessendarien@gmail.com",
-            link: "mailto:gessendarien@gmail.com"
-        }
     ],
     socials: [
-        {
-            link: "https://www.linkedin.com/in/gessendarien/",
-            icon: "fa fa-linkedin",
-            label: 'linkedin'
-        },
         {
             link: "https://github.com/gessendarien",
             icon: "fa fa-github",
