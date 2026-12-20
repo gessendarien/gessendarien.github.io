@@ -34,9 +34,6 @@ import p4_img4 from "../img/Projects/Project4/4.jpg";
 import p5_img1 from "../img/Projects/Project5/1.jpg";
 import p5_img2 from "../img/Projects/Project5/2.jpg";
 
-
-import cvFile from "./Gessén-Darién-CV.pdf";
-
 export const websiteTitle = "Gessén Darién - Portafolio";
 export let colors = ["rgb(0,255,164)", "rgb(166,104,255)"];
 export let singlePage = false;
@@ -67,11 +64,6 @@ export const info = {
             emoji: "📧",
             text: "gessendarien@gmail.com",
             link: "mailto:gessendarien@gmail.com"
-        },
-        {
-            emoji: "📄",
-            text: "CV",
-            link: cvFile  // Usando el archivo PDF importado
         }
     ],
     socials: [
