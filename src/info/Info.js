@@ -33,6 +33,7 @@ import p4_img4 from "../img/Projects/Project4/4.jpg";
 
 import p5_img1 from "../img/Projects/Project5/1.jpg";
 import p5_img2 from "../img/Projects/Project5/2.jpg";
+import p5_img3 from "../img/Projects/Project5/3.jpg";
 
 export const websiteTitle = "Gessén Darién - Portafolio";
 export let colors = ["rgb(0,255,164)", "rgb(166,104,255)"];
@@ -191,21 +192,21 @@ export const info = {
             ]
         },
         {
-            title: "Cascabel Launcher Games",
+            title: "Sandy Audiobooks",
             live: "",
-            source: "https://github.com/gessendarien/cascabel-launcher",
+            source: "https://github.com/gessendarien/sandy-audiobooks",
             description:
                 `
-                Cascabel Launcher es un lanzador de juegos multiplataforma para Windows y Linux que desarrollé con el objetivo de centralizar y organizar emuladores de forma elegante y funcional. Permite gestionar múltiples consolas desde una interfaz con pestañas, configurar rutas de ejecutables, juegos y carátulas, además de ofrecer opciones de personalización como temas, música de fondo y ordenamiento por popularidad o alfabeto.
+                Sandy Audiobooks es una aplicación de escritorio que convierte tus libros electrónicos en formato EPUB en audiolibros naturales organizados por capítulos. Permite importar tu biblioteca fácilmente, elegir entre distintas voces neuronales de alta calidad y gestionar la conversión capítulo por capítulo con masterización de audio mediante FFmpeg.
 
-                El proyecto está pensado para brindar una experiencia fluida y personalizable a los usuarios que coleccionan o disfrutan de juegos retro. Incluye guardado de configuraciones para migrar fácilmente entre equipos y un sistema visual atractivo con soporte de imágenes de perfil y portadas de juegos sincronizadas automáticamente.
-
+                Además de reproducir los audiolibros directamente en su interfaz de escritorio con memoria de progreso y control de velocidad, exporta archivos listos para escuchar en formato .m4b con capítulos y portada o carpetas de MP3 etiquetados, e incluye sincronización local por código QR para escucharlos desde el teléfono.
                 `,
-            stacks: ['Javascript', 'CSS', 'Electron', 'NSIS'],
+            stacks: ['Python', 'PyQt6', 'FastAPI', 'FFmpeg', 'Flutter'],
             image: project5,
             gallery: [
                 { type: "image", url: p5_img1 },
-                { type: "image", url: p5_img2 }
+                { type: "image", url: p5_img2 },
+                { type: "image", url: p5_img3 }
             ]
         }
     ]
