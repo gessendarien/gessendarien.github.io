@@ -1,22 +1,19 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import './App.module.scss';
 import BaseLayout from "./components/BaseLayout";
 import { BrowserRouter } from "react-router-dom";
-import { websiteTitle } from "./info/Info";
-
+import { LanguageProvider } from "./context/LanguageContext";
 
 function App() {
-   useEffect(() => {
-      document.title = websiteTitle;
-   }, []);
    return (
       <div>
-         <BrowserRouter>
-            <BaseLayout/>
-         </BrowserRouter>
+         <LanguageProvider>
+            <BrowserRouter>
+               <BaseLayout/>
+            </BrowserRouter>
+         </LanguageProvider>
       </div>
    );
 }
-
 
 export default App;

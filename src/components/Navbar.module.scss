@@ -10,7 +10,6 @@ nav {
   background-color: $dark;
 }
 
-
 .light {
   background-color: $white;
 }
@@ -31,4 +30,77 @@ li {
 
 .link:hover {
   color: unset;
+}
+
+.langItem {
+  display: flex;
+  align-items: center;
+  transition: none;
+
+  &:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+.langSwitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 78px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1.5px solid rgba(31, 31, 31, 0.16);
+  background: rgba(31, 31, 31, 0.06);
+  transition: background-color 300ms ease, border-color 300ms ease;
+  user-select: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px rgba(141, 83, 255, 0.55);
+  }
+}
+
+.dark .langSwitch {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.langThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 34px;
+  height: 24px;
+  border-radius: 999px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.langThumbEn {
+  transform: translateX(36px);
+}
+
+.langOption {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: rgba(31, 31, 31, 0.65);
+  transition: color 220ms ease;
+}
+
+.dark .langOption {
+  color: rgba(248, 248, 248, 0.68);
+}
+
+.langOptionActive {
+  color: #16161a !important;
 }

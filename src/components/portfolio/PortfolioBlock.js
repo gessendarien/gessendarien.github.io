@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
-import { info } from "../../info/Info";
+import { getLocalizedInfo, getUiText } from "../../info/Info";
+import { useLanguage } from "../../context/LanguageContext";
 import './Projects.css';
 import 'lite-youtube-embed/src/lite-yt-embed.css';
 import 'lite-youtube-embed';
 
 // Registrar manualmente el custom element si no está definido
 if (typeof window !== 'undefined' && !customElements.get('lite-youtube')) {
-    import('lite-youtube-embed').then(module => {
+    import('lite-youtube-embed').then(() => {
         // El paquete ya lo registra, pero por si acaso
     });
 }
 
 function PortfolioBlock({ darkMode }) {
+    const { language } = useLanguage();
+    const info = getLocalizedInfo(language);
+    const ui = getUiText(language);
+
     const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [touchStartXProjects, setTouchStartXProjects] = useState(0);
@@ -31,13 +36,13 @@ function PortfolioBlock({ darkMode }) {
         setCurrentImageIndex(0);
     };
 
-const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % projects[currentProjectIndex].gallery.length);
-};
+    const nextImage = () => {
+        setCurrentImageIndex((prev) => (prev + 1) % projects[currentProjectIndex].gallery.length);
+    };
 
-const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + projects[currentProjectIndex].gallery.length) % projects[currentProjectIndex].gallery.length);
-};
+    const prevImage = () => {
+        setCurrentImageIndex((prev) => (prev - 1 + projects[currentProjectIndex].gallery.length) % projects[currentProjectIndex].gallery.length);
+    };
 
     const handleTouchStartProjects = (e) => {
         setTouchStartXProjects(e.touches[0].clientX);
@@ -70,18 +75,15 @@ const prevImage = () => {
     const handleTouchEndGallery = () => {
         const swipeThreshold = 50;
         const swipeDistance = touchStartXGallery - touchEndXGallery;
-        
+
         if (Math.abs(swipeDistance) > swipeThreshold) {
             if (swipeDistance > 0) {
-                // Swipe izquierda -> siguiente imagen
                 nextImage();
             } else {
-                // Swipe derecha -> imagen anterior  
                 prevImage();
             }
         }
-        
-        // Reset valores
+
         setTouchStartXGallery(0);
         setTouchEndXGallery(0);
     };
@@ -106,7 +108,7 @@ const prevImage = () => {
                         <img
                             key={index}
                             src={project.image}
-                            alt={`Proyecto ${project.title}`}
+                            alt={`${ui.portfolio.projectAltPrefix} ${project.title}`}
                             className={
                                 isCenter ? 'center' : isLeft ? 'left' : isRight ? 'right' : ''
                             }
@@ -120,7 +122,7 @@ const prevImage = () => {
                 <h2>{projects[currentProjectIndex].title}</h2>
             </div>
 
-            <div 
+            <div
                 className="gallery"
                 onTouchStart={handleTouchStartGallery}
                 onTouchMove={handleTouchMoveGallery}
@@ -131,12 +133,11 @@ const prevImage = () => {
                         {currentGalleryItem.type === "image" ? (
                             <img
                                 src={currentGalleryItem.url}
-                                alt={`Foto ${currentImageIndex + 1} Proyecto ${projects[currentProjectIndex].title}`}
+                                alt={`${ui.portfolio.photoAltPrefix} ${currentImageIndex + 1} ${ui.portfolio.projectAltPrefix} ${projects[currentProjectIndex].title}`}
                                 className="gallery-image"
                             />
                         ) : (
                             (() => {
-                                // Extracción robusta del videoId de YouTube
                                 const url = currentGalleryItem.url;
                                 let videoId = null;
                                 const regExp = /(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([\w-]{11})/;
@@ -151,7 +152,7 @@ const prevImage = () => {
                                         dangerouslySetInnerHTML={{ __html: `<lite-youtube videoid='${videoId}' style='width:100%;height:315px;'></lite-youtube>` }}
                                     />
                                 ) : (
-                                    <span>Video no válido</span>
+                                    <span>{ui.portfolio.invalidVideo}</span>
                                 );
                             })()
                         )}
@@ -174,18 +175,17 @@ const prevImage = () => {
                 </div>
             </div>
 
-
-            <div className="description" id="projectDescription" 
+            <div className="description" id="projectDescription"
                 dangerouslySetInnerHTML={{ __html: projects[currentProjectIndex].description }}>
             </div>
-            
+
             {projects[currentProjectIndex].stacks && projects[currentProjectIndex].stacks.length > 0 && (
-                <div className="project-stacks" style={{ 
-                    display: 'flex', 
+                <div className="project-stacks" style={{
+                    display: 'flex',
                     flexWrap: 'wrap',
-                    justifyContent: 'center', 
-                    gap: '10px', 
-                    margin: '15px 0' 
+                    justifyContent: 'center',
+                    gap: '10px',
+                    margin: '15px 0'
                 }}>
                     {projects[currentProjectIndex].stacks.map((stack, index) => (
                         <span
@@ -206,13 +206,13 @@ const prevImage = () => {
                     ))}
                 </div>
             )}
-            
+
             {(projects[currentProjectIndex].live || projects[currentProjectIndex].source) && (
                 <div className="project-links" style={{ display: 'flex', justifyContent: 'center', gap: '20px', margin: '15px 0' }}>
                     {projects[currentProjectIndex].live && (
-                        <a 
-                            href={projects[currentProjectIndex].live} 
-                            target="_blank" 
+                        <a
+                            href={projects[currentProjectIndex].live}
+                            target="_blank"
                             rel="noopener noreferrer"
                             style={{
                                 padding: '8px 16px',
@@ -227,13 +227,13 @@ const prevImage = () => {
                                 alignItems: 'center'
                             }}
                         >
-                            <i className="fa fa-eye" style={{ marginRight: '8px' }}></i> Ver Sitio
+                            <i className="fa fa-eye" style={{ marginRight: '8px' }}></i> {ui.portfolio.viewSite}
                         </a>
                     )}
                     {projects[currentProjectIndex].source && (
-                        <a 
-                            href={projects[currentProjectIndex].source} 
-                            target="_blank" 
+                        <a
+                            href={projects[currentProjectIndex].source}
+                            target="_blank"
                             rel="noopener noreferrer"
                             style={{
                                 padding: '8px 16px',
@@ -248,7 +248,7 @@ const prevImage = () => {
                                 alignItems: 'center'
                             }}
                         >
-                            <i className="fa fa-code" style={{ marginRight: '8px' }}></i> Ver Código
+                            <i className="fa fa-code" style={{ marginRight: '8px' }}></i> {ui.portfolio.viewCode}
                         </a>
                     )}
                 </div>
